@@ -1,25 +1,15 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import AppProvider from "./provider";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 
-const display = Space_Grotesk({
-	subsets: ["latin"],
-	variable: "--font-display",
-	display: "swap",
-});
-
-const mono = JetBrains_Mono({
-	subsets: ["latin"],
-	variable: "--font-mono",
-	display: "swap",
-});
-
 const sans = Inter({
 	subsets: ["latin"],
+	// The optical-size axis gives headings Inter's tighter display cut.
+	axes: ["opsz"],
 	variable: "--font-sans",
 	display: "swap",
 });
@@ -91,7 +81,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
-				className={`${display.variable} ${sans.variable} ${mono.variable} font-mono antialiased`}
+				className={`${sans.variable} font-sans antialiased`}
 			>
 				<AppProvider>
 					<ThemeProvider

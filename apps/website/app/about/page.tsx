@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 /*
   Dates only. What I actually shipped at Dattam Labs and Hivepath is on
-  /projects — repeating it here just made a visitor read the same three
+  /work — repeating it here just made a visitor read the same three
   employers twice. The early years stay because they are not on that
   page, and Saroh stays because it is the one thing worth meeting twice.
 */
@@ -100,12 +100,13 @@ export default function AboutPage() {
 					</a>{" "}
 					in my own time. It started as somewhere I could try out
 					architecture, technologies and product decisions without
-					somebody else setting the constraints. Today it covers parts
-					of a small-business commerce system, and I own the product
-					and engineering direction end to end. It is the only thing I
+					somebody else setting the constraints. Today it runs a small
+					business end to end, from its website and bookings to GST
+					invoices, payments and a public API, and I own the product
+					and engineering direction. It is the only thing I
 					have built where every decision is mine, which is also the
 					only reliable way to find out which of your habits were any
-					good. Still under development, and the source is available.
+					good. The source is available.
 				</p>
 			</div>
 
@@ -133,7 +134,7 @@ export default function AboutPage() {
 			<p className="mt-6 text-xs text-ink-muted">
 				What I actually shipped at each is on the{" "}
 				<Link
-					href="/projects"
+					href="/work"
 					className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-amber-deep"
 				>
 					work page

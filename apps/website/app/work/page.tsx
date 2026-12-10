@@ -6,12 +6,12 @@ export const metadata: Metadata = {
 	title: "Work",
 	description:
 		"What Mohit Mehta has worked on: Saroh, plus what he shipped at Dattam Labs and Hivepath. React, Next.js and TypeScript.",
-	alternates: { canonical: "/projects" },
+	alternates: { canonical: "/work" },
 	openGraph: {
 		title: "Work · Mohit Mehta",
 		description:
 			"Saroh, plus what Mohit Mehta shipped at Dattam Labs and Hivepath.",
-		url: "https://himohit.me/projects",
+		url: "https://himohit.me/work",
 		type: "website",
 		/* A child openGraph block replaces the parent's outright, so the
 		   site card has to be restated or this page shares with no image. */
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 	},
 };
 
-export default function ProjectsPage() {
+export default function WorkPage() {
 	return (
 		<main className="page pb-20 pt-16 lg:pt-20">
 			<div className="max-w-3xl">
