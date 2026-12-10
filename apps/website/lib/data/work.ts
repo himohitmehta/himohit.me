@@ -19,9 +19,12 @@ export type WorkGroup = {
 	label: string;
 	/* Product name, when the entry is a product rather than a job. */
 	name?: string;
+	role?: string;
+	when?: string;
+	tags?: string[];
 	/* One entry per paragraph. */
 	body: string[];
-	links?: { label: string; href: string }[];
+	links?: { label: string; href: string; note?: string }[];
 };
 
 export const workGroups: WorkGroup[] = [
@@ -47,6 +50,9 @@ export const workGroups: WorkGroup[] = [
 	{
 		id: "dattam-labs",
 		label: "Dattam Labs",
+		role: "Senior Software Engineer",
+		when: "Feb 2025 – Aug 2026",
+		tags: ["Streamed AI answers", "MCP integration", "Climate-data dashboard", "React Native"],
 		body: [
 			"Senior Software Engineer across AI, climate-data, SaaS and mobile products.",
 			"On CRAVIS I led frontend development across Chat and Atlas, including streamed AI responses that could arrive as text, tables, maps or other visualisations and had to render conditionally. I also worked on chat state, rendering and visualisation performance, lazy loading and bundle size.",
@@ -56,10 +62,18 @@ export const workGroups: WorkGroup[] = [
 	{
 		id: "hivepath",
 		label: "Hivepath",
+		role: "Lead Frontend Engineer",
+		when: "Jul 2021 – Sep 2024",
 		body: [
 			"Lead Frontend Engineer across commerce and AI products.",
 			"I owned a large part of Bluecom's frontend — products, inventory, warehouses, vendors, purchase orders, onboarding, billing, and the Shopify and WooCommerce integrations — while mentoring five frontend interns through onboarding, task allocation, implementation guidance and code review, and staying hands-on with the core frontend myself.",
 			"I also handled the migration of an existing product from Create React App to Next.js and Turborepo, reorganising it around shared, reusable code rather than rewriting it. On Lattis my work was primarily frontend: the architecture, the chatbot experience, the API and CRUD integration around it, and the flow customers used to embed their own chatbot into their sites.",
+		],
+		links: [
+			{ label: "Bluecom", note: "Multi-channel commerce", href: "https://bluecom.ai" },
+			{ label: "Lattis.ai", note: "Platform for AI agents · frontend", href: "https://lattis.ai" },
+			{ label: "Calpad", note: "Scheduling platform", href: "https://calpad.vercel.app" },
+			{ label: "Hivepath", note: "Professional networking", href: "https://hivepath.io" },
 		],
 	},
 ];
