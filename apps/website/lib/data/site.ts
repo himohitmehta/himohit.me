@@ -23,8 +23,8 @@ export const saroh = {
 	/* One entry per paragraph. Source-available, not open source, and
 	   still in progress — say both plainly wherever it appears. */
 	body: [
-		"A personal engineering project, built in my own time. Today it covers parts of a small-business system: website, products, posts, orders and team management.",
-		"I own the product and engineering direction end to end. Still under development, and the source is available.",
+		"Software that runs a small Indian business: its website and posts, products and orders, bookings, GST invoices, payments to its own Razorpay or Cashfree account, and customers. An owner switches on only the parts they need.",
+		"Since 6 December it has a public API, signed webhooks, and a connector for Claude and ChatGPT. The booking page on this site uses that API. I design, direct and review Saroh, and build it with AI coding agents. The source is available.",
 	],
 };
 
