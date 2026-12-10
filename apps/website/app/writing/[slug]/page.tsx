@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost } from "@/lib/saroh";
+import "@/components/home/home.css";
 
 export const revalidate = 60;
 
@@ -30,27 +31,24 @@ export default async function PostPage({ params }: Props) {
 	if (!post) notFound();
 
 	return (
-		<main className="page pb-20 pt-16 lg:pt-20">
-			<article className="max-w-2xl">
-				<p className="text-xs text-ink-faint">
-					<Link href="/writing" className="tap hover:text-amber-deep">
-						writing
-					</Link>{" "}
-					·{" "}
-					{new Intl.DateTimeFormat("en-IN", {
-						day: "numeric",
-						month: "long",
-						year: "numeric",
-					}).format(new Date(post.publishedAt))}
+		<main className="pg page">
+			<article className="max-w-[68ch] pt-[72px]">
+				<p className="mono eb ey">
+					<Link href="/writing" className="no-underline">Writing</Link> ·{" "}
+					<time dateTime={post.publishedAt}>
+						{new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric" }).format(new Date(post.publishedAt))}
+					</time>
 				</p>
-				<h1 className="mt-4 text-[clamp(1.4rem,3.4vw,2.1rem)] font-bold leading-[1.3] tracking-[-0.02em] text-ink">
-					{post.title}
-				</h1>
+				<h1 className="dsp m-0 text-balance text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08]">{post.title}</h1>
+				{post.excerpt && <p className="mt-5 text-[1.2rem] leading-[1.55] text-ink-dim">{post.excerpt}</p>}
 				{/* Saroh returns the post as sanitised HTML. */}
 				<div
-					className="prose-post mt-10 text-[14px] leading-[1.85] text-ink-dim"
+					className="prose-post mt-10 text-[17px] leading-[1.75] text-ink-dim"
 					dangerouslySetInnerHTML={{ __html: post.content }}
 				/>
+				<p className="mt-14 border-t border-line pt-6">
+					<Link href="/writing" className="u text-ink">← All writing</Link>
+				</p>
 			</article>
 		</main>
 	);
