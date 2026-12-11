@@ -65,6 +65,8 @@ export default function BookingForm({
 
 	if (status.kind === "done") {
 		return (
+			<>
+			<Celebrate text={`Booked for ${status.when}. The invite is on its way.`} />
 			<div role="status" className="card mt-12 max-w-[640px]" style={{ padding: "clamp(22px,4vw,40px)" }}>
 				<span aria-hidden="true" className="mb-[18px] grid size-12 place-items-center rounded-full bg-[#E5F2EA] text-[#1F6B43]">
 					<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 11.5l4 4 8-9" /></svg>
@@ -77,6 +79,7 @@ export default function BookingForm({
 					<dt className="mut">Who</dt><dd>{who}</dd>
 				</dl>
 			</div>
+			</>
 		);
 	}
 
@@ -216,4 +219,46 @@ function useFocusOn(key: unknown) {
 		ref.current?.focus();
 	}, [key]);
 	return ref;
+}
+
+const COLOURS = ["#9E4A24", "#2F55D4", "#1F6B43", "#E0A07F", "#16171A"];
+
+/* Confetti and a toast once the booking is in. Both are decoration: the
+   card below is the confirmation a screen reader hears, so these stay
+   hidden from it. Reduced motion drops the confetti (see home.css). */
+function Celebrate({ text }: { text: string }) {
+	const [bits] = useState(() =>
+		Array.from({ length: 70 }, (_, i) => ({
+			left: Math.random() * 100,
+			delay: Math.random() * 0.5,
+			fall: 1.8 + Math.random() * 1.4,
+			drift: (Math.random() - 0.5) * 160,
+			spin: (Math.random() - 0.5) * 1080,
+			w: 6 + Math.random() * 6,
+			colour: COLOURS[i % COLOURS.length],
+		})),
+	);
+	const [toast, setToast] = useState(true);
+	useEffect(() => {
+		const t = setTimeout(() => setToast(false), 5000);
+		return () => clearTimeout(t);
+	}, []);
+	return (
+		<div aria-hidden="true">
+			<div className="confetti">
+				{bits.map((b, i) => (
+					<i
+						key={i}
+						style={{ left: `${b.left}%`, width: b.w, height: b.w * 0.45, background: b.colour, animationDelay: `${b.delay}s`, animationDuration: `${b.fall}s`, "--dx": `${b.drift}px`, "--rot": `${b.spin}deg` } as React.CSSProperties}
+					/>
+				))}
+			</div>
+			<div className="toast" data-on={toast}>
+				<span className="grid size-6 flex-none place-items-center rounded-full bg-[#E5F2EA] text-[#1F6B43]">
+					<svg width="12" height="12" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 11.5l4 4 8-9" /></svg>
+				</span>
+				{text}
+			</div>
+		</div>
+	);
 }

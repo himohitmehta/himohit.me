@@ -99,6 +99,13 @@
 .slot:active{transform:scale(.97)}
 .day:focus-visible,.slot:focus-visible{outline:2px solid #2F55D4;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.day,.slot{transition:none}.day:active,.slot:active{transform:none}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;border-radius:2px;opacity:0;animation:fall linear forwards}
+@keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx),105vh) rotate(var(--rot))}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:61;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:12px;background:#1C1B1A;color:#F3F1EC;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translate(-50%,0);opacity:1;transition:opacity .25s ease-out,transform .25s cubic-bezier(.2,.8,.2,1);animation:toast-in .3s cubic-bezier(.2,.8,.2,1)}
+.toast[data-on="false"]{opacity:0;transform:translate(-50%,12px)}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,12px)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.toast{animation:none;transition:none}}
 .lg{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;margin-bottom:16px;padding:0}
 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#16171A;color:#fff;font:600 13px var(--font-sans),sans-serif;flex:none}
 .lb{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
