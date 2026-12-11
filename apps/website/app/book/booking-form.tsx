@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Day } from "@/lib/saroh";
 import { bookSession } from "./actions";
 
@@ -32,7 +32,12 @@ export default function BookingForm({
 	const dm = fmt(timezone, { day: "numeric", month: "short" });
 	const time = fmt(timezone, { hour: "numeric", minute: "2-digit" });
 	const full = fmt(timezone, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+	const long = fmt(timezone, { weekday: "long", day: "numeric", month: "long" });
+	const tzName = fmt(timezone, { timeZoneName: "long" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value ?? timezone;
 	const starts = days.find((d) => d.date === day)?.starts ?? [];
+	const focusDays = useFocusOn(day === null ? "days" : null);
+	const focusDay = useFocusOn(day && !slot ? day : null);
+	const focusTime = useFocusOn(slot);
 
 	const ready = !!slot && !!name.trim() && EMAIL.test(email.trim());
 	const need = !day ? "Pick a day." : !slot ? "Pick a time." : !name.trim() ? "Add your name." : !ready ? "Add a valid email." : "Ready to book.";
@@ -69,51 +74,66 @@ export default function BookingForm({
 		);
 	}
 
+	const step = !slot ? 2 : 3;
+
 	return (
 		<form onSubmit={submit} className="bk mt-12">
-			<div className="card grid gap-[34px]" style={{ padding: "clamp(18px,3vw,32px)" }}>
-				<fieldset className="m-0 min-w-0 border-0 p-0">
-					<legend className="lg"><span className="num">1</span>When?</legend>
-					<div className="flex flex-wrap gap-2">
-						{days.map((d) => {
-							const at = new Date(d.starts[0].startAt);
-							return (
-								<button key={d.date} type="button" className="chip" aria-pressed={d.date === day} onClick={() => (setDay(d.date), setSlot(null))}>
-									<span className="block text-xs opacity-75">{wd.format(at)}</span>
-									{dm.format(at)}
-								</button>
-							);
-						})}
-					</div>
-					{day ? (
-						<>
-							<p className="mut mb-2 mt-4 text-sm">Open times, {timezone}</p>
-							<div className="flex flex-wrap gap-2">
-								{starts.map((s) => (
-									<button key={s.startAt} type="button" className="chip" aria-pressed={s.startAt === slot} onClick={() => setSlot(s.startAt)}>
-										{time.format(new Date(s.startAt))}
-									</button>
-								))}
-							</div>
-						</>
-					) : (
-						<p className="mut mb-0 mt-3 text-sm">Pick a day to see open times.</p>
-					)}
-				</fieldset>
+			<div className="grid gap-4">
+				<section className="card" style={{ padding: "clamp(18px,3vw,28px)" }} aria-labelledby="bk-what">
+					<h2 id="bk-what" className="lg m-0"><span className="num">1</span>{what}</h2>
+					<p className="mut mb-0 mt-1 pl-10 text-sm">Free · times in {tzName}</p>
+				</section>
 
-				<fieldset className="m-0 min-w-0 border-0 p-0">
-					<legend className="lg"><span className="num">2</span>About you</legend>
-					<div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-3.5">
-						<div>
-							<label htmlFor="bk-name" className="lb">Your name</label>
-							<input id="bk-name" className="inp" required maxLength={200} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+				<section className="card" style={{ padding: "clamp(18px,3vw,28px)" }} aria-labelledby="bk-when">
+					<h2 id="bk-when" className="lg"><span className="num">2</span>When?</h2>
+					{!day ? (
+						<div ref={focusDays} tabIndex={-1} className="flex flex-wrap gap-2 outline-none">
+							{days.map((d) => {
+								const at = new Date(d.starts[0].startAt);
+								return (
+									<button key={d.date} type="button" className="chip" onClick={() => (setDay(d.date), setSlot(null))}>
+										<span className="block text-xs opacity-75">{wd.format(at)}</span>
+										{dm.format(at)}
+									</button>
+								);
+							})}
 						</div>
-						<div>
-							<label htmlFor="bk-email" className="lb">Email</label>
-							<input id="bk-email" className="inp" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+					) : (
+						<div className="grid">
+							<Row value={long.format(new Date(starts[0].startAt))} what="day" onEdit={() => (setDay(null), setSlot(null))} rowRef={focusDay} />
+							{!slot ? (
+								<div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+									{starts.map((s) => (
+										<button key={s.startAt} type="button" className="chip" onClick={() => setSlot(s.startAt)}>
+											{time.format(new Date(s.startAt))}
+										</button>
+									))}
+								</div>
+							) : (
+								<Row className="mt-3 border-t border-line pt-3" value={time.format(new Date(slot))} sub={tzName} what="time" onEdit={() => setSlot(null)} rowRef={focusTime} />
+							)}
 						</div>
-					</div>
-				</fieldset>
+					)}
+				</section>
+
+				<section className="card" style={{ padding: "clamp(18px,3vw,28px)", opacity: step < 3 ? 0.6 : 1 }} aria-labelledby="bk-you">
+					<h2 id="bk-you" className="lg"><span className="num">3</span>Your details</h2>
+					{step < 3 ? (
+						<p className="mut m-0 text-sm">Pick a time first.</p>
+					) : (
+						<div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-3.5">
+							<div>
+								<label htmlFor="bk-name" className="lb">Your name</label>
+								<input id="bk-name" className="inp" required maxLength={200} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+							</div>
+							<div>
+								<label htmlFor="bk-email" className="lb">Email</label>
+								<input id="bk-email" className="inp" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+								<p className="mut mb-0 mt-1.5 text-[13px]">The calendar invite goes here.</p>
+							</div>
+						</div>
+					)}
+				</section>
 			</div>
 
 			<aside className="sum" aria-label="Your call">
@@ -137,4 +157,29 @@ export default function BookingForm({
 			</aside>
 		</form>
 	);
+}
+
+/* A choice already made, folded to one line with Edit (as on Saroh's own booking page). */
+function Row({ value, sub, what, onEdit, rowRef, className = "" }: { value: string; sub?: string; what: string; onEdit: () => void; rowRef: React.Ref<HTMLDivElement>; className?: string }) {
+	return (
+		<div ref={rowRef} tabIndex={-1} className={`flex items-center gap-3 outline-none ${className}`}>
+			<div className="min-w-0 flex-1">
+				<p className="m-0 text-[15px] font-semibold">{value}</p>
+				{sub && <p className="mut m-0 mt-0.5 text-[13px]">{sub}</p>}
+			</div>
+			<button type="button" className="u text-sm font-semibold" onClick={onEdit} aria-label={`Edit ${what}, ${value}`}>Edit</button>
+		</div>
+	);
+}
+
+/* Focus follows a step as it folds or opens: the button pressed has just gone. */
+function useFocusOn(key: unknown) {
+	const ref = useRef<HTMLDivElement>(null);
+	const seen = useRef(key);
+	useEffect(() => {
+		if (seen.current === key) return;
+		seen.current = key;
+		ref.current?.focus();
+	}, [key]);
+	return ref;
 }
