@@ -5,7 +5,12 @@ import { getPost, listPosts } from "@/lib/saroh";
 import BookCta from "@/components/book-cta";
 import "@/components/home/home.css";
 
-export const revalidate = 60;
+// Every post is built once, at deploy; an unknown slug is a 404, not a call to Saroh.
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+	return (await listPosts()).map((p) => ({ slug: p.slug }));
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
 	const post = await getPost((await params).slug);
 	if (!post) notFound();
-	const others = (await listPosts().catch(() => [])).filter((p) => p.slug !== post.slug).slice(0, 2);
+	const others = (await listPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
 	// ~220 words a minute; tags stripped first.
 	const minutes = Math.max(1, Math.round(post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220));
 

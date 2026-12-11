@@ -16,7 +16,8 @@ export const metadata: Metadata = {
 	},
 };
 
-export const revalidate = 60;
+// Built once; see listPosts.
+export const dynamic = "force-static";
 
 const date = (iso: string) =>
 	new Intl.DateTimeFormat("en-IN", {
@@ -45,8 +46,7 @@ const BLOG = [
 
 export default async function WritingPage() {
 	const posts = [
-		// If Saroh is down, still show the older posts rather than an error page.
-		...(await listPosts().catch(() => [])).map((p) => ({ ...p, href: `/writing/${p.slug}`, external: false })),
+		...(await listPosts()).map((p) => ({ ...p, href: `/writing/${p.slug}`, external: false })),
 		...BLOG.map((p) => ({ ...p, href: `https://blogs.himohit.me/${p.slug}`, external: true })),
 	].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 

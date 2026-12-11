@@ -3,7 +3,7 @@ import { listPosts } from "@/lib/saroh";
 
 const BASE = "https://himohit.me";
 
-export const revalidate = 3600;
+export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const routes = [
@@ -15,8 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		{ path: "/book", priority: 0.6, changeFrequency: "monthly" as const },
 	];
 
-	// A Saroh outage shouldn't take the sitemap down with it: list the pages without posts.
-	const posts = await listPosts().catch(() => []);
+	const posts = await listPosts();
 
 	return [
 		...routes.map((r) => ({
