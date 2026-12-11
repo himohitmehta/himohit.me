@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPost } from "@/lib/saroh";
+import { getPost, listPosts } from "@/lib/saroh";
+import BookCta from "@/components/book-cta";
 import "@/components/home/home.css";
 
 export const revalidate = 60;
@@ -29,6 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
 	const post = await getPost((await params).slug);
 	if (!post) notFound();
+	const others = (await listPosts().catch(() => [])).filter((p) => p.slug !== post.slug).slice(0, 2);
+	// ~220 words a minute; tags stripped first.
+	const minutes = Math.max(1, Math.round(post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220));
 
 	return (
 		<main className="pg page">
@@ -54,7 +58,8 @@ export default async function PostPage({ params }: Props) {
 					<Link href="/writing" className="no-underline">Writing</Link> ·{" "}
 					<time dateTime={post.publishedAt}>
 						{new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric" }).format(new Date(post.publishedAt))}
-					</time>
+					</time>{" "}
+					· {minutes} min read
 				</p>
 				<h1 className="dsp m-0 text-balance text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08]">{post.title}</h1>
 				{post.excerpt && <p className="mt-5 text-[1.2rem] leading-[1.55] text-ink-dim">{post.excerpt}</p>}
@@ -65,10 +70,22 @@ export default async function PostPage({ params }: Props) {
 					className="prose-post mt-10 text-[17px] leading-[1.75] text-ink-dim"
 					dangerouslySetInnerHTML={{ __html: post.content }}
 				/>
-				<p className="mt-14 border-t border-line pt-6">
-					<Link href="/writing" className="u text-ink">← All writing</Link>
-				</p>
 			</article>
+			<nav aria-labelledby="more-h" className="mt-16 max-w-[68ch] border-t border-line pt-8">
+				<h2 id="more-h" className="mono eb ey">Keep reading</h2>
+				{others.length > 0 && (
+					<ul className="m-0 grid list-none gap-5 p-0">
+						{others.map((o) => (
+							<li key={o.slug}>
+								<Link href={`/writing/${o.slug}`} className="text-[1.15rem] font-semibold text-ink no-underline hover:underline hover:underline-offset-4">{o.title}</Link>
+								{o.excerpt && <p className="mut m-0 mt-1">{o.excerpt}</p>}
+							</li>
+						))}
+					</ul>
+				)}
+				<p className="mb-0 mt-6"><Link href="/writing" className="u text-ink">All writing</Link></p>
+			</nav>
+			<BookCta />
 		</main>
 	);
 }

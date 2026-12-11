@@ -53,3 +53,4 @@ Also on this page:
 |---|---|---|
 | Heading: "Notes from what I build." | new; the old heading said Saroh only | draft |
 | "New posts are written in my own Saroh business and read here through its storefront API. Older tutorials live on blogs.himohit.me." | new | draft |
+| Proposed instead (UX audit, 11 Dec): "What I learn building Saroh: what I measured, what I changed and what happened. Older tutorials are on blogs.himohit.me." The current line tells a reader how the page is built, not what they'll get. | proposal | needs your yes |

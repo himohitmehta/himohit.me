@@ -45,7 +45,8 @@ const BLOG = [
 
 export default async function WritingPage() {
 	const posts = [
-		...(await listPosts()).map((p) => ({ ...p, href: `/writing/${p.slug}`, external: false })),
+		// If Saroh is down, still show the older posts rather than an error page.
+		...(await listPosts().catch(() => [])).map((p) => ({ ...p, href: `/writing/${p.slug}`, external: false })),
 		...BLOG.map((p) => ({ ...p, href: `https://blogs.himohit.me/${p.slug}`, external: true })),
 	].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
@@ -75,7 +76,9 @@ export default async function WritingPage() {
 							{p.external && <p className="mut mb-0 mt-1.5 text-[13px]">On blogs.himohit.me ↗</p>}
 						</div>
 						{"image" in p && p.image ? (
-							<img src={p.image} alt="" className="hidden aspect-video w-40 self-center rounded-lg border border-line object-cover sm:block" />
+							<Link href={p.href} tabIndex={-1} aria-hidden="true" className="hidden self-center sm:block">
+								<img src={p.image} alt="" className="aspect-video w-40 rounded-lg border border-line object-cover transition-opacity hover:opacity-85" />
+							</Link>
 						) : <span className="hidden sm:block" />}
 					</article>
 				))}
