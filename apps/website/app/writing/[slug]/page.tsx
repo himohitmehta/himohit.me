@@ -58,7 +58,7 @@ export default async function PostPage({ params }: Props) {
 					}).replace(/</g, "\\u003c"),
 				}}
 			/>
-			<article className="max-w-[68ch] pt-[72px]">
+			<article className="mx-auto max-w-[68ch] pt-[72px]">
 				<p className="mono eb ey">
 					<Link href="/writing" className="no-underline">Writing</Link> ·{" "}
 					<time dateTime={post.publishedAt}>
@@ -76,7 +76,7 @@ export default async function PostPage({ params }: Props) {
 					dangerouslySetInnerHTML={{ __html: post.content }}
 				/>
 			</article>
-			<nav aria-labelledby="more-h" className="mt-16 max-w-[68ch] border-t border-line pt-8">
+			<nav aria-labelledby="more-h" className="mx-auto mt-16 max-w-[68ch] border-t border-line pt-8">
 				<h2 id="more-h" className="mono eb ey">Keep reading</h2>
 				{others.length > 0 && (
 					<ul className="m-0 grid list-none gap-5 p-0">
