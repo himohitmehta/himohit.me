@@ -45,11 +45,9 @@ export type Day = {
 
 /* Storefront reads: the key goes in the path. Saroh lets the network keep
    posts and services for 30 s, so a minute here costs nothing. */
-async function read<T>(path: string, revalidate: number | false = 60): Promise<T | null> {
+async function read<T>(path: string, cache: RequestInit = { next: { revalidate: 60 } }): Promise<T | null> {
 	if (!PK) return null;
-	const res = await fetch(`${API}/v1/storefront/${PK}${path}`, {
-		next: { revalidate },
-	});
+	const res = await fetch(`${API}/v1/storefront/${PK}${path}`, cache);
 	if (res.status === 404) return null;
 	if (!res.ok) throw new Error(`Saroh ${path}: ${res.status}`);
 	return res.json();
@@ -58,14 +56,16 @@ async function read<T>(path: string, revalidate: number | false = 60): Promise<T
 export async function listPosts(): Promise<Post[]> {
 	if (!PK) console.warn("SAROH_PUBLISHABLE_KEY isn't set: /writing is built without Saroh posts.");
 	// Posts are read once, at build: a new or edited post goes live with the next deploy.
-	const page = await read<{ data: Post[] }>("/posts?limit=100", false);
+	// no-store: Vercel keeps its fetch cache between deploys, so a cached read
+	// would ship old posts forever. The pages stay static (force-static).
+	const page = await read<{ data: Post[] }>("/posts?limit=100", { cache: "no-store" });
 	return page?.data ?? [];
 }
 
 export function getPost(slug: string) {
 	return read<Post & { content: string }>(
 		`/posts/${encodeURIComponent(slug)}`,
-		false,
+		{ cache: "no-store" },
 	);
 }
 
@@ -80,7 +80,7 @@ export async function getSessionService(): Promise<Service | null> {
 export async function getDays(serviceId: string) {
 	return read<{ timezone: string; days: Day[] }>(
 		`/services/${encodeURIComponent(serviceId)}/days`,
-		0,
+		{ cache: "no-store" },
 	);
 }
 

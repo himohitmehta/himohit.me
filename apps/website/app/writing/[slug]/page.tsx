@@ -7,6 +7,7 @@ import "@/components/home/home.css";
 
 // Every post is built once, at deploy; an unknown slug is a 404.
 export const dynamicParams = false;
+export const dynamic = "force-static";
 
 export async function generateStaticParams() {
 	return (await allPosts()).map((p) => ({ slug: p.slug }));
