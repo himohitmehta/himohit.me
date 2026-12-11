@@ -87,7 +87,7 @@ export default async function PostPage({ params }: Props) {
 						))}
 					</ul>
 				)}
-				<p className="mb-0 mt-6"><Link href="/writing" className="u text-ink">All writing</Link></p>
+				<p className="mb-0 mt-6"><Link href="/writing" className="u text-ink"><span aria-hidden="true">← </span>All writing</Link></p>
 			</nav>
 			<BookCta />
 		</main>
