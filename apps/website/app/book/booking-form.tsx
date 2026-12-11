@@ -6,6 +6,11 @@ import { bookSession } from "./actions";
 
 const fmt = (tz: string, o: Intl.DateTimeFormatOptions) =>
 	new Intl.DateTimeFormat("en-IN", { timeZone: tz, ...o });
+/* A day's "YYYY-MM-DD" is already the diary's date: read it as UTC so no zone shifts it. */
+const dayPart = (date: string, o: Intl.DateTimeFormatOptions) =>
+	new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", ...o }).format(new Date(`${date}T12:00:00Z`));
+const dayText = (date: string, long = false) =>
+	dayPart(date, long ? { weekday: "long", day: "numeric", month: "long" } : { day: "numeric", month: "short" });
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function BookingForm({
@@ -28,21 +33,22 @@ export default function BookingForm({
 	>({ kind: "idle" });
 	const [attempt] = useState(() => crypto.randomUUID());
 
-	const wd = fmt(timezone, { weekday: "short" });
-	const dm = fmt(timezone, { day: "numeric", month: "short" });
 	const time = fmt(timezone, { hour: "numeric", minute: "2-digit" });
 	const full = fmt(timezone, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
-	const long = fmt(timezone, { weekday: "long", day: "numeric", month: "long" });
 	const tzName = fmt(timezone, { timeZoneName: "long" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value ?? timezone;
 	const starts = days.find((d) => d.date === day)?.starts ?? [];
+	const hour = fmt(timezone, { hour: "numeric", hourCycle: "h23" });
+	const groups = (list: typeof starts) =>
+		([["Morning", 0, 12], ["Afternoon", 12, 17], ["Evening", 17, 24]] as const)
+			.map(([label, from, to]) => ({ label, starts: list.filter((x) => { const h = Number(hour.format(new Date(x.startAt))); return h >= from && h < to; }) }))
+			.filter((g) => g.starts.length > 0);
 	const focusDays = useFocusOn(day === null ? "days" : null);
 	const focusDay = useFocusOn(day && !slot ? day : null);
 	const focusTime = useFocusOn(slot);
 
 	const ready = !!slot && !!name.trim() && EMAIL.test(email.trim());
 	const need = !day ? "Pick a day." : !slot ? "Pick a time." : !name.trim() ? "Add your name." : !ready ? "Add a valid email." : "Ready to book.";
-	const first = starts[0] ? new Date(starts[0].startAt) : null;
-	const when = slot ? full.format(new Date(slot)) : first ? `${wd.format(first)} ${dm.format(first)}` : "—";
+	const when = slot ? full.format(new Date(slot)) : day ? dayText(day, true) : "—";
 	const who = name.trim() ? `${name.trim()}${email.trim() ? ` · ${email.trim()}` : ""}` : "—";
 
 	async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -87,27 +93,55 @@ export default function BookingForm({
 				<section className="card" style={{ padding: "clamp(18px,3vw,28px)" }} aria-labelledby="bk-when">
 					<h2 id="bk-when" className="lg"><span className="num">2</span>When?</h2>
 					{!day ? (
-						<div ref={focusDays} tabIndex={-1} className="flex flex-wrap gap-2 outline-none">
-							{days.map((d) => {
-								const at = new Date(d.starts[0].startAt);
-								return (
-									<button key={d.date} type="button" className="chip" onClick={() => (setDay(d.date), setSlot(null))}>
-										<span className="block text-xs opacity-75">{wd.format(at)}</span>
-										{dm.format(at)}
-									</button>
-								);
-							})}
+						<div ref={focusDays} tabIndex={-1} className="outline-none">
+							<p className="mb-2 mt-0 flex items-baseline gap-2">
+								<span className="text-[13px] font-semibold">Next two weeks</span>
+								<span className="mut text-[12.5px]">{dayText(days[0].date)} to {dayText(days[days.length - 1].date)}</span>
+							</p>
+							<div role="radiogroup" aria-label="Day" className="grid grid-cols-7 gap-1.5 max-[520px]:grid-cols-[repeat(auto-fill,minmax(44px,1fr))]">
+								{days.map((d) => {
+									const n = d.starts.length;
+									const label = n ? `${n} free` : d.open ? "Full" : "Closed";
+									return (
+										<button
+											key={d.date}
+											type="button"
+											role="radio"
+											aria-checked={false}
+											aria-label={`${dayText(d.date, true)}: ${n ? `${n} ${n === 1 ? "time" : "times"} free` : label.toLowerCase()}`}
+											disabled={!n}
+											className="day"
+											onClick={() => (setDay(d.date), setSlot(null))}
+										>
+											<span className="block text-xs">{dayPart(d.date, { weekday: "short" })}</span>
+											<span className="mt-0.5 block text-[17px] font-bold">{dayPart(d.date, { day: "numeric" })}</span>
+											<span className="mt-0.5 block text-[12px] max-[699px]:hidden">{label}</span>
+											<span className="mt-0.5 block text-[12px] min-[700px]:hidden">{n || "–"}</span>
+										</button>
+									);
+								})}
+							</div>
 						</div>
 					) : (
 						<div className="grid">
-							<Row value={long.format(new Date(starts[0].startAt))} what="day" onEdit={() => (setDay(null), setSlot(null))} rowRef={focusDay} />
+							<Row value={dayText(day, true)} what="day" onEdit={() => (setDay(null), setSlot(null))} rowRef={focusDay} />
 							{!slot ? (
-								<div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
-									{starts.map((s) => (
-										<button key={s.startAt} type="button" className="chip" onClick={() => setSlot(s.startAt)}>
-											{time.format(new Date(s.startAt))}
-										</button>
-									))}
+								<div className="mt-4 border-t border-line pt-4">
+									<p className="mut m-0 text-[12.5px]">{starts.length} {starts.length === 1 ? "time" : "times"} free</p>
+									<div className="mt-3 grid gap-3.5">
+										{groups(starts).map((g) => (
+											<div key={g.label} role="radiogroup" aria-label={g.label} className="flex flex-wrap items-baseline gap-x-2.5 gap-y-2">
+												<span className="flex-[0_0_84px] text-[13px] font-semibold max-[699px]:flex-[1_0_100%]">{g.label}</span>
+												<div className="grid min-w-0 flex-[1_1_240px] grid-cols-[repeat(auto-fill,minmax(92px,1fr))] gap-2">
+													{g.starts.map((x) => (
+														<button key={x.startAt} type="button" role="radio" aria-checked={false} className="slot" onClick={() => setSlot(x.startAt)}>
+															{time.format(new Date(x.startAt))}
+														</button>
+													))}
+												</div>
+											</div>
+										))}
+									</div>
 								</div>
 							) : (
 								<Row className="mt-3 border-t border-line pt-3" value={time.format(new Date(slot))} sub={tzName} what="time" onEdit={() => setSlot(null)} rowRef={focusTime} />

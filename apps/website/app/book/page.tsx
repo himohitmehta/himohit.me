@@ -30,7 +30,8 @@ const NOTES = [
 export default async function BookPage() {
 	const service = await getSessionService();
 	const diary = service ? await getDays(service.id) : null;
-	const days = diary?.days.filter((d) => d.open && d.starts.length > 0) ?? [];
+	const days = diary?.days ?? [];
+	const anyFree = days.some((d) => d.starts.length > 0);
 
 	return (
 		<main className="pg page">
@@ -43,7 +44,7 @@ export default async function BookPage() {
 				</p>
 			</header>
 
-			{service && diary && days.length > 0 ? (
+			{service && diary && anyFree ? (
 				<BookingForm days={days} timezone={diary.timezone} what={`${service.name} · ${service.durationMinutes} min`} />
 			) : (
 				<p className="card mt-12 max-w-[640px] text-ink-dim">
