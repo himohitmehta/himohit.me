@@ -28,7 +28,7 @@ const personSchema = {
 };
 
 const JOBS = [
-	{ when: "2020", org: "Unity", role: "Games", line: "Unity scenes, lighting and animation, made before AI tools." },
+	{ when: "2020", org: "Building games with Unity", line: "Unity scenes, lighting and animation, made before AI tools." },
 	{ when: "Jan 2020 – Jul 2021", org: "Freelance", role: "Freelance Developer", line: "Websites and web apps for small clients, end to end, in React, Gatsby, Node and Firebase." },
 	{ when: "Jul 2021 – Sep 2024", org: "Hivepath", role: "Lead Frontend Engineer", line: "Bluecom’s frontend. Mentored five frontend interns. Moved a product from Create React App to Next.js and Turborepo without a rewrite." },
 	{ when: "Feb 2025 – Aug 2026", org: "Dattam Labs", role: "Senior Software Engineer", line: "CRAVIS frontend lead: streamed AI answers as text, tables, maps or charts. An MCP integration for an internal knowledge system." },
@@ -93,13 +93,11 @@ export default function Home() {
 			</figure>
 
 			<section id="workbench" className="sec" aria-labelledby="wbh">
-				<div className="hd">
-					<div>
-						<p className="mono eb ey">Saroh · 2023 → now</p>
-						<h2 id="wbh" className="dsp h2">The workbench</h2>
-					</div>
-					<div>
-						<p style={{ margin: "0 0 12px", maxWidth: "56ch", color: "#2E3036" }}>
+				<div>
+					<p className="mono eb ey">Saroh · 2023 → now</p>
+					<h2 id="wbh" className="dsp h2">The workbench</h2>
+					<div style={{ marginTop: 16 }}>
+						<p style={{ margin: "0 0 12px", maxWidth: "64ch", color: "#2E3036" }}>
 							Software that runs a small business: its website, orders, bookings, invoices and customers, in one place. Six parts of it, each shown as a sketch next to the screen that shipped. I design, direct and review Saroh, and build it with AI coding agents.
 						</p>
 						<p style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: "0 20px", fontSize: 15 }}>
@@ -186,7 +184,7 @@ export default function Home() {
 			<section id="unity" className="sec" aria-labelledby="uh">
 				<div className="hd">
 					<div>
-						<p className="mono eb ey">Unity · 2020</p>
+						<p className="mono eb ey">Building games with Unity · 2020</p>
 						<h2 id="uh" className="dsp h2">Where it started</h2>
 					</div>
 					<p className="mut" style={{ margin: 0, maxWidth: "52ch" }}>
@@ -220,8 +218,8 @@ export default function Home() {
 						<li key={j.org} className={j.on ? "on" : undefined}>
 							<span className="mono mut" style={{ display: "block", fontSize: 11, marginBottom: 8 }}>{j.when}</span>
 							<strong style={{ display: "block", fontSize: 17, fontWeight: 600 }}>{j.org}</strong>
-							<span style={{ display: "block", color: "#9E4A24", marginBottom: 8 }}>{j.role}</span>
-							<span className="mut" style={{ display: "block" }}>{j.line}</span>
+							{j.role && <span style={{ display: "block", color: "#9E4A24" }}>{j.role}</span>}
+							<span className="mut" style={{ display: "block", marginTop: 8 }}>{j.line}</span>
 						</li>
 					))}
 				</ol>
