@@ -62,23 +62,26 @@ export default async function WritingPage() {
 				</p>
 			</header>
 
+			{/* Each row is one link: the title's link is stretched over the row, so the
+			    date, summary, cover and "On blogs.himohit.me" all open the post. */}
 			<section aria-label="Posts" className="mt-12 border-b border-line">
 				{posts.map((p) => (
-					<article key={p.slug} className="grid items-baseline gap-x-8 gap-y-2 border-t border-line py-[26px] sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
+					<article
+						key={p.slug}
+						className="group relative isolate grid items-baseline gap-x-8 gap-y-2 border-t border-line py-[26px] transition-colors before:absolute before:inset-y-0 before:-inset-x-4 before:-z-10 before:rounded-xl before:transition-colors hover:border-transparent hover:before:bg-[#EFECE4] has-[a:focus-visible]:before:outline has-[a:focus-visible]:before:outline-2 has-[a:focus-visible]:before:outline-[#2F55D4] sm:grid-cols-[8rem_minmax(0,1fr)_auto] [article:hover+&]:border-transparent"
+					>
 						<time dateTime={p.publishedAt} className="mut">{date(p.publishedAt)}</time>
 						<div>
 							<h2 className="dsp mb-1.5 mt-0 text-[1.25rem] tracking-[-0.015em]">
-								<Link href={p.href} className="text-ink no-underline hover:underline hover:underline-offset-4">
+								<Link href={p.href} className="text-ink no-underline outline-none after:absolute after:inset-y-0 after:-inset-x-4">
 									{p.title}
 								</Link>
 							</h2>
 							{p.excerpt && <p className="mut m-0 max-w-[60ch]">{p.excerpt}</p>}
-							{p.external && <p className="mut mb-0 mt-1.5 text-[13px]">On blogs.himohit.me ↗</p>}
+							{p.external && <p className="mut mb-0 mt-1.5 text-[13px]">On blogs.himohit.me <span aria-hidden="true">↗</span></p>}
 						</div>
 						{"image" in p && p.image ? (
-							<Link href={p.href} tabIndex={-1} aria-hidden="true" className="hidden self-center sm:block">
-								<img src={p.image} alt="" className="aspect-video w-40 rounded-lg border border-line object-cover transition-opacity hover:opacity-85" />
-							</Link>
+							<img src={p.image} alt="" className="hidden aspect-video w-40 self-center rounded-lg border border-line object-cover sm:block" />
 						) : <span className="hidden sm:block" />}
 					</article>
 				))}
