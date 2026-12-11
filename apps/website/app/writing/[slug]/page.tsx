@@ -32,6 +32,23 @@ export default async function PostPage({ params }: Props) {
 
 	return (
 		<main className="pg page">
+			<script
+				type="application/ld+json"
+				// JSON.stringify can't close the script tag: "<" is escaped.
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify({
+						"@context": "https://schema.org",
+						"@type": "BlogPosting",
+						headline: post.title,
+						description: post.excerpt ?? undefined,
+						image: post.image ?? "https://himohit.me/opengraph-image",
+						datePublished: post.publishedAt,
+						url: `https://himohit.me/writing/${post.slug}`,
+						mainEntityOfPage: `https://himohit.me/writing/${post.slug}`,
+						author: { "@type": "Person", name: "Mohit Mehta", url: "https://himohit.me" },
+					}).replace(/</g, "\\u003c"),
+				}}
+			/>
 			<article className="max-w-[68ch] pt-[72px]">
 				<p className="mono eb ey">
 					<Link href="/writing" className="no-underline">Writing</Link> ·{" "}

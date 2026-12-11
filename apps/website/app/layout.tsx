@@ -16,7 +16,7 @@ const sans = Inter({
 
 const title = "Mohit Mehta — Lead Engineer, Saroh";
 const description =
-	"Mohit Mehta leads engineering on Saroh, software that runs a small business, with India and Global editions. Six years building production web apps in React, Next.js and TypeScript. Open to senior frontend and full-stack roles, remote.";
+	"Lead Engineer at Saroh. Six years building production web apps in React, Next.js and TypeScript. Open to senior frontend and full-stack roles, remote.";
 
 export const metadata: Metadata = {
 	title: {
