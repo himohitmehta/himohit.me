@@ -103,6 +103,7 @@
 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#16171A;color:#fff;font:600 13px var(--font-sans),sans-serif;flex:none}
 .lb{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
 .inp{width:100%;min-height:48px;padding:0 14px;border:1px solid #D2CDC2;border-radius:10px;font:16px var(--font-sans),sans-serif;color:#16171A;background:#fff}
+.inp::placeholder{color:#8A8C93}
 .inp:focus{border-color:#16171A;outline:none;box-shadow:0 0 0 3px rgba(47,85,212,.25)}
 .cf{display:grid;grid-template-columns:80px 1fr;margin:0 0 24px;font-size:15px}
 .cf dt,.cf dd{margin:0;padding:10px 0;border-top:1px solid #E3DFD5;overflow-wrap:anywhere}

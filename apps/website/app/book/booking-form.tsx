@@ -158,11 +158,11 @@ export default function BookingForm({
 						<div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-3.5">
 							<div>
 								<label htmlFor="bk-name" className="lb">Your name</label>
-								<input id="bk-name" className="inp" required maxLength={200} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+								<input id="bk-name" className="inp" required maxLength={200} autoComplete="name" placeholder="Priya Sharma" value={name} onChange={(e) => setName(e.target.value)} />
 							</div>
 							<div>
 								<label htmlFor="bk-email" className="lb">Email</label>
-								<input id="bk-email" className="inp" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+								<input id="bk-email" className="inp" type="email" required maxLength={254} autoComplete="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
 								<p className="mut mb-0 mt-1.5 text-[13px]">The calendar invite goes here.</p>
 							</div>
 						</div>
