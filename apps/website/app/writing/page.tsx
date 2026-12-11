@@ -63,7 +63,7 @@ export default async function WritingPage() {
 
 			<section aria-label="Posts" className="mt-12 border-b border-line">
 				{posts.map((p) => (
-					<article key={p.slug} className="grid items-baseline gap-x-8 gap-y-2 border-t border-line py-[26px] sm:grid-cols-[8rem_minmax(0,1fr)]">
+					<article key={p.slug} className="grid items-baseline gap-x-8 gap-y-2 border-t border-line py-[26px] sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
 						<time dateTime={p.publishedAt} className="mut">{date(p.publishedAt)}</time>
 						<div>
 							<h2 className="dsp mb-1.5 mt-0 text-[1.25rem] tracking-[-0.015em]">
@@ -74,6 +74,9 @@ export default async function WritingPage() {
 							{p.excerpt && <p className="mut m-0 max-w-[60ch]">{p.excerpt}</p>}
 							{p.external && <p className="mut mb-0 mt-1.5 text-[13px]">On blogs.himohit.me ↗</p>}
 						</div>
+						{"image" in p && p.image ? (
+							<img src={p.image} alt="" className="hidden aspect-video w-40 self-center rounded-lg border border-line object-cover sm:block" />
+						) : <span className="hidden sm:block" />}
 					</article>
 				))}
 			</section>

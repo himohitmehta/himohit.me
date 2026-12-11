@@ -323,6 +323,29 @@
 		font-size: 0.92em;
 		background: hsl(var(--line) / 0.35);
 	}
+	/* Tables can be wider than the column: they scroll on their own. */
+	.prose-post table {
+		display: block;
+		overflow-x: auto;
+		border-collapse: collapse;
+		font-size: 0.92em;
+		font-variant-numeric: tabular-nums;
+	}
+	.prose-post :is(th, td) {
+		padding: 0.55em 1.2em 0.55em 0;
+		border-bottom: 1px solid hsl(var(--line));
+		text-align: left;
+		vertical-align: top;
+		white-space: nowrap;
+	}
+	.prose-post th {
+		font-weight: 600;
+		color: hsl(var(--fg));
+		border-bottom-color: hsl(var(--fg) / 0.35);
+	}
+	.prose-post :is(th, td) p {
+		margin: 0;
+	}
 	.prose-post pre {
 		overflow-x: auto;
 		padding: 1em;
