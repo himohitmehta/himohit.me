@@ -81,7 +81,7 @@ export default function Home() {
 				<div className="frame">
 					<div className="chrome">
 						<span className="dots" aria-hidden="true"><i /><i /><i /></span>
-						<span className="url">Saroh / Kavi Dental / Business calendar</span>
+						<span className="url">Saroh / Cedarline Yoga / Business calendar</span>
 						<span className="mono" style={{ fontSize: 11 }}>demo data</span>
 					</div>
 					<Compare mod={MODS[0]} label="business calendar" intro />
@@ -100,7 +100,7 @@ export default function Home() {
 					</div>
 					<div>
 						<p style={{ margin: "0 0 12px", maxWidth: "56ch", color: "#2E3036" }}>
-							Software that runs a small business: its website, orders, bookings, invoices and customers, in one place. Seven parts of it, each shown as a sketch next to the screen that shipped. I design, direct and review Saroh, and build it with AI coding agents.
+							Software that runs a small business: its website, orders, bookings, invoices and customers, in one place. Six parts of it, each shown as a sketch next to the screen that shipped. I design, direct and review Saroh, and build it with AI coding agents.
 						</p>
 						<p style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: "0 20px", fontSize: 15 }}>
 							<Link className="nl u" href="/work/saroh">Read the case study</Link>

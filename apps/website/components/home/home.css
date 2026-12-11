@@ -30,7 +30,7 @@
 .dots{display:flex;gap:6px}
 .dots i{width:10px;height:10px;border-radius:50%;background:#E2DED4;display:block}
 .url{flex:1;min-width:0;max-width:440px;margin:0 auto;height:26px;border-radius:7px;background:#F1EEE7;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
-.stage{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#fff}
+.stage{position:relative;aspect-ratio:1917/993;overflow:hidden;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#fff}
 .stage img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block;pointer-events:none}
 .paper{position:absolute;inset:0;background-color:#F4F1E9;background-image:linear-gradient(rgba(47,85,212,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,85,212,.07) 1px,transparent 1px);background-size:3cqw 3cqw}
 .paper svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
@@ -57,7 +57,7 @@
 .seg{display:inline-flex;padding:3px;border-radius:10px;background:#ECE9E1}
 .seg button{min-height:44px;min-width:84px;padding:0 14px;border:0;border-radius:8px;background:transparent;font:500 14px var(--font-sans),sans-serif;color:#5A5D65;cursor:pointer}
 .seg button[aria-pressed="true"]{background:#fff;color:#16171A;box-shadow:0 1px 2px rgba(22,23,26,.14)}
-.phs{position:relative;aspect-ratio:16/10;display:grid;place-items:center;background:#F4F1E9;background-image:radial-gradient(#D9D4C8 1px,transparent 1px);background-size:18px 18px}
+.phs{position:relative;aspect-ratio:1917/993;display:grid;place-items:center;background:#F4F1E9;background-image:radial-gradient(#D9D4C8 1px,transparent 1px);background-size:18px 18px}
 .phf{height:92%;aspect-ratio:780/1688;border-radius:28px;border:7px solid #16171A;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(22,23,26,.55)}
 .phf img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;padding:28px 4px 0}

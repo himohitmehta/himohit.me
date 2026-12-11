@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EASE, getSketch } from "./sketch";
+import { EASE, H, W, getSketch } from "./sketch";
 
 type Mod = { id: string; img: string; alt: string; k?: number };
 
@@ -81,7 +81,7 @@ export default function Compare({
 				aria-hidden="true"
 				style={{ clipPath: `inset(0 ${100 - pos}% 0 0)`, transition: tr }}
 			>
-				<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMinYMin slice">
+				<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMinYMin slice">
 					<path className="h" d={sk.hatch} />
 					<path className="s" d={sk.scr} />
 					<path className="q" d={sk.p2} />

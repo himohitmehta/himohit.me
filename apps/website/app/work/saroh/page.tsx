@@ -18,13 +18,13 @@ export const metadata: Metadata = {
 };
 
 const MODS = [
-	{ img: "k-calendar", name: "Calendar", note: "Each day lists its bookings, orders and invoices, with the money in." },
-	{ img: "g-bookings", name: "Bookings", note: "A week of sessions, time off hatched, times in IST." },
-	{ img: "d-book", name: "Booking page", note: "What, when, who, with a summary card always in view." },
-	{ img: "p-editor", name: "Products", note: "GST rate and HSN code live on the product." },
-	{ img: "d-site", name: "Website builder", note: "Change the look without losing a line of content." },
-	{ img: "sh-cards", name: "Social posts", note: "Share a product as a post in the site’s own look." },
-];
+	{ img: "yoga-calendar", name: "Calendar", note: "Each day lists its bookings, orders, classes, renewals and invoices, with the money in." },
+	{ img: "yoga-bookings", name: "Bookings", note: "A week of sessions with the free times around them, in the studio's own time zone." },
+	{ img: "yoga-book", name: "Booking page", note: "What, when, who, with a summary card always in view." },
+	{ img: "yoga-product", name: "Products", note: "Stock per location, photos, reviews and open orders for one product." },
+	{ img: "site-editor", name: "Website builder", note: "Pick a section on the page and edit it on the right, then publish." },
+	{ img: "yoga-ask-ai", name: "Ask AI", note: "Answers come with the rows behind them, and changes wait for the owner's OK." },
+]
 
 const RULES = [
 	{
@@ -116,12 +116,12 @@ export default function SarohCaseStudy() {
 						<h2 id="s-mods" className="dsp h2">One place for the whole business</h2>
 					</div>
 					<p className="mut m-0 max-w-[52ch]">
-						Calendar, bookings, the public booking page, products, the website builder and social posts. Ask AI is further down. Every screen here is from the product, with demo businesses.
+						Calendar, bookings, the public booking page, products, the website builder and Ask AI. Every screen here is from the product, with a demo yoga studio.
 					</p>
 				</div>
 				<div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
 					{MODS.map((m) => (
-						<Fig key={m.img} img={m.img} alt={`Saroh ${m.name} screen, demo data.`}>
+						<Fig key={m.img} img={m.img} alt={`Saroh ${m.name} screen, demo data.`} shape="aspect-[1917/993]">
 							<b className="text-ink">{m.name}.</b> {m.note}
 						</Fig>
 					))}
