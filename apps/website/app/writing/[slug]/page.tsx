@@ -58,9 +58,11 @@ export default async function PostPage({ params }: Props) {
 					}).replace(/</g, "\\u003c"),
 				}}
 			/>
-			<article className="mx-auto max-w-[68ch] pt-[72px]">
+			<article className="mx-auto max-w-[68ch] pt-12">
+				<Link href="/writing" className="u mb-8 inline-flex min-h-11 items-center text-[15px] text-ink">
+					<span aria-hidden="true">←&nbsp;</span>All writing
+				</Link>
 				<p className="mono eb ey">
-					<Link href="/writing" className="no-underline">Writing</Link> ·{" "}
 					<time dateTime={post.publishedAt}>
 						{new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric" }).format(new Date(post.publishedAt))}
 					</time>{" "}
