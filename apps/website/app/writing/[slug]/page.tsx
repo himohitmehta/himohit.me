@@ -67,7 +67,6 @@ export default async function PostPage({ params }: Props) {
 					· {minutes} min read
 				</p>
 				<h1 className="dsp m-0 text-balance text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08]">{post.title}</h1>
-				{post.excerpt && <p className="mt-5 text-[1.2rem] leading-[1.55] text-ink-dim">{post.excerpt}</p>}
 				{/* The cover only repeats the title, so it has empty alt text. */}
 				{post.image && <img src={post.image} alt="" className="mt-10 aspect-video w-full rounded-xl border border-line object-cover" />}
 				{/* Saroh returns the post as sanitised HTML. */}
