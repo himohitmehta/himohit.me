@@ -88,7 +88,7 @@ export default function SarohCaseStudy() {
 				<dl className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-8 gap-y-5 border-y border-line py-6">
 					<div><dt className="mb-1 text-[13px] text-ink-faint">My role</dt><dd className="font-medium">Lead Engineer. I design, direct and review it, and build it with AI coding agents.</dd></div>
 					<div><dt className="mb-1 text-[13px] text-ink-faint">Customer side</dt><dd className="font-medium">Yash, my brother, runs sales, onboarding and talking to customers.</dd></div>
-					<div><dt className="mb-1 text-[13px] text-ink-faint">Timeline</dt><dd className="font-medium">2023 → now. Full time since Aug 2026.</dd></div>
+					<div><dt className="mb-1 text-[13px] text-ink-faint">Timeline</dt><dd className="font-medium">Started in 2023 to improve my skills. Production-ready, and full time since Aug 2026.</dd></div>
 					<div>
 						<dt className="mb-1 text-[13px] text-ink-faint">Editions</dt>
 						<dd className="font-medium">

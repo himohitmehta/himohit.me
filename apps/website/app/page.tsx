@@ -32,7 +32,7 @@ const JOBS = [
 	{ when: "Jan 2020 – Jul 2021", org: "Freelance", role: "Freelance Developer", line: "Websites and web apps for small clients, end to end, in React, Gatsby, Node and Firebase." },
 	{ when: "Jul 2021 – Sep 2024", org: "Hivepath", role: "Lead Frontend Engineer", line: "Bluecom’s frontend. Mentored five frontend interns. Moved a product from Create React App to Next.js and Turborepo without a rewrite." },
 	{ when: "Feb 2025 – Aug 2026", org: "Dattam Labs", role: "Senior Software Engineer", line: "CRAVIS frontend lead: streamed AI answers as text, tables, maps or charts. An MCP integration for an internal knowledge system." },
-	{ when: "2023 → now", org: "Saroh", role: "Lead Engineer", line: "Started Saroh in 2023 alongside my day jobs. Full time since Aug 2026.", on: true },
+	{ when: "2023 → now", org: "Saroh", role: "Lead Engineer", line: "Started in 2023 to improve my skills. Production-ready now: India and Global editions, payments through Razorpay, Cashfree and Stripe. Full time.", on: true },
 ];
 
 const VIDS = [

@@ -31,20 +31,21 @@ Also on this page:
 
 | Line | Source | status |
 |---|---|---|
-| Career, Saroh: "Started Saroh in 2023 alongside my day jobs. Full time since Aug 2026." | new wording of known dates | draft |
+| Career, Saroh: "Started in 2023 to improve my skills. Production-ready now: India and Global editions, payments through Razorpay, Cashfree and Stripe. Full time." | Mohit, 11 Dec, tidied | check wording |
 | "Built with Yash. Yash, my brother, worked on Saroh's code early on and now runs the customer side … He talks to customers; I build." | earlier canvas copy | draft |
 
 ## Work (`app/work/page.tsx`)
 
 | Line | Source | status |
 |---|---|---|
+| Saroh card: "I started it in 2023 to improve my skills: building software that scales, trying new features and getting the details right. It is production-ready now, with India and Global editions and payments through Razorpay, Cashfree and Stripe, and I build it full time with AI coding agents." | Mohit, 11 Dec, tidied | check wording |
 | Before the web: "I started in Unity, making scenes, lighting and animation for driving games, before AI tools. Early on I also shipped native Android in Kotlin, and I'm back on Android now with a PDF app and puzzle games, coming soon." | combined from About and Home | draft |
 
 ## About (`app/about/page.tsx`)
 
 | Line | Source | status |
 |---|---|---|
-| "Today I lead engineering on Saroh, software that runs a small business. I own its product and engineering direction, and my brother Yash runs the customer side. It started as somewhere I could try out architecture and product decisions without somebody else setting the constraints, which is also the only reliable way to find out which of my habits were any good." | reworded from the old About page | draft |
+| "I started Saroh, software that runs a small business, in 2023 because I wanted to improve my skills, and that is still why I build it. It is where I build software that has to scale, try out new features, work on the details and learn how things work underneath. I learn things there that I can't try out anywhere else. Saroh is production-ready now, with an India edition and a Global edition, and payments through Razorpay, Cashfree and Stripe. I'm building it full time. My brother Yash runs the customer side." | Mohit, 11 Dec, tidied. Left out "as I have nothing else to do right now". "can't try out anywhere else" is my reading of "what I cannot experiment on". | check wording |
 
 ## Writing (`app/writing/page.tsx`)
 

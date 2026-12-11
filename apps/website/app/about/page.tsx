@@ -62,7 +62,7 @@ export default function AboutPage() {
 						Some of that work has been mobile. I shipped native Android in Kotlin early on, and later worked in React Native on a role-based app for teachers, parents and students.
 					</p>
 					<p className="m-0">
-						Today I lead engineering on <Link className="u text-ink" href="/work/saroh">Saroh</Link>, software that runs a small business. I own its product and engineering direction, and my brother Yash runs the customer side. It started as somewhere I could try out architecture and product decisions without somebody else setting the constraints, which is also the only reliable way to find out which of my habits were any good.
+						I started <Link className="u text-ink" href="/work/saroh">Saroh</Link>, software that runs a small business, in 2023 because I wanted to improve my skills, and that is still why I build it. It is where I build software that has to scale, try out new features, work on the details and learn how things work underneath. I learn things there that I can&apos;t try out anywhere else. Saroh is production-ready now, with an India edition and a Global edition, and payments through Razorpay, Cashfree and Stripe. I&apos;m building it full time. My brother Yash runs the customer side.
 					</p>
 				</div>
 			</Block>

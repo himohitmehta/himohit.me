@@ -92,7 +92,7 @@ export default function WorkPage() {
 					<p className="mb-3.5 mt-0 text-ink-dim">
 						Software that runs a small Indian business. An owner switches on only what they need: website and posts, products and orders, bookings, GST invoices, payments, customers and team.
 					</p>
-					<p className="mut mb-[22px] mt-0">I design, direct and review it, and build it with AI coding agents. The source is available.</p>
+					<p className="mut mb-[22px] mt-0">I started it in 2023 to improve my skills: building software that scales, trying new features and getting the details right. It is production-ready now, with India and Global editions and payments through Razorpay, Cashfree and Stripe, and I build it full time with AI coding agents. The source is available.</p>
 					<div className="flex flex-wrap gap-2.5">
 						<Link className="btn pri" href="/work/saroh">Read the case study</Link>
 						{saroh.links?.map((l) => (
