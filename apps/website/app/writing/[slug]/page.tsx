@@ -1,21 +1,21 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPost, listPosts } from "@/lib/saroh";
+import { allPosts, getAnyPost } from "@/lib/posts";
 import BookCta from "@/components/book-cta";
 import "@/components/home/home.css";
 
-// Every post is built once, at deploy; an unknown slug is a 404, not a call to Saroh.
+// Every post is built once, at deploy; an unknown slug is a 404.
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-	return (await listPosts()).map((p) => ({ slug: p.slug }));
+	return (await allPosts()).map((p) => ({ slug: p.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const post = await getPost((await params).slug);
+	const post = await getAnyPost((await params).slug);
 	if (!post) return {};
 	return {
 		title: post.title,
@@ -33,9 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-	const post = await getPost((await params).slug);
+	const post = await getAnyPost((await params).slug);
 	if (!post) notFound();
-	const others = (await listPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
+	const others = (await allPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
 	// ~220 words a minute; tags stripped first.
 	const minutes = Math.max(1, Math.round(post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220));
 

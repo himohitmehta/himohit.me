@@ -325,8 +325,14 @@
 		padding-left: 1em;
 	}
 	.prose-post :is(pre, code) {
-		font-size: 0.92em;
-		background: hsl(var(--line) / 0.35);
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 0.86em;
+	}
+	.prose-post :not(pre) > code {
+		padding: 0.1em 0.35em;
+		border-radius: 5px;
+		background: hsl(var(--line) / 0.6);
+		color: hsl(var(--fg));
 	}
 	/* Tables can be wider than the column: they scroll on their own. */
 	.prose-post table {
@@ -355,8 +361,26 @@
 	.prose-post :is(th, td) p {
 		margin: 0;
 	}
+	/* Code blocks: dark, like a terminal; colours from sugar-high's variables. */
 	.prose-post pre {
 		overflow-x: auto;
-		padding: 1em;
+		padding: 1.1em 1.25em;
+		border-radius: 12px;
+		background: #1c1b1a;
+		color: #e8e4dc;
+		line-height: 1.6;
+		tab-size: 2;
+		--sh-class: #e0a07f;
+		--sh-identifier: #e8e4dc;
+		--sh-sign: #a8a39a;
+		--sh-property: #9cc3e6;
+		--sh-entity: #9cc3e6;
+		--sh-jsxliterals: #e8e4dc;
+		--sh-string: #a9d3a0;
+		--sh-keyword: #e0a07f;
+		--sh-comment: #8a857c;
+	}
+	.prose-post pre code {
+		font-size: 1em;
 	}
 }

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { listPosts } from "@/lib/saroh";
+import { allPosts } from "@/lib/posts";
 
 const BASE = "https://himohit.me";
 
@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		{ path: "/book", priority: 0.6, changeFrequency: "monthly" as const },
 	];
 
-	const posts = await listPosts();
+	const posts = await allPosts();
 
 	return [
 		...routes.map((r) => ({
