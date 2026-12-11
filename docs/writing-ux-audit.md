@@ -26,7 +26,7 @@ A reader who lands on a post should finish it convinced you think clearly about 
 
 | # | Sev | What happens | Fix | Status |
 |---|---|---|---|---|
-| 1 | 3 | If Saroh doesn't answer, `/writing` shows an error page. | List the older posts anyway; post pages get a "didn't load / Try again" screen. | Fixed |
+| 1 | 3 | If Saroh doesn't answer, `/writing` shows an error page. | Posts are now built once at deploy, so visitors never wait on Saroh; a build during an outage fails and the last deploy stays live. | Fixed (changed) |
 | 2 | 3 | On a phone, the "three tiers" table was 1,553px wide (cells couldn't wrap). | Body cells wrap, headings stay on one line; now 465px. | Fixed |
 | 3 | 2 | A post ends in a dead end. | "Keep reading" with the other posts, then the Book a call panel. | Fixed |
 | 4 | 2 | Section headings (19px) barely differ from body (17px). | h2 24px, tighter leading. | Fixed |
