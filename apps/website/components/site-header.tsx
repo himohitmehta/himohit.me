@@ -4,43 +4,54 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-	{ href: "/projects", label: "work" },
-	{ href: "/about", label: "about" },
-	{ href: "https://blogs.himohit.me", label: "writing", external: true },
-	{ href: "mailto:mohit@himohit.me", label: "mohit@himohit.me" },
+	{ href: "/work", label: "Work" },
+	{ href: "/about", label: "About" },
+	{ href: "/writing", label: "Writing" },
 ];
 
-/*
-  Deliberately not a bar: no background, no border, no blur, no fixed
-  positioning. It sits in the page flow and scrolls away, which is the
-  point of this style — nothing floats over the type.
-*/
+/* In the page flow, not fixed: it scrolls away and never covers the work. */
 export default function SiteHeader() {
 	const pathname = usePathname();
+	const on = (href: string) =>
+		pathname === href || pathname.startsWith(`${href}/`);
 
 	return (
-		<header className="page flex flex-col gap-1 pt-10 text-xs tracking-[0.04em] text-ink-faint sm:flex-row sm:items-baseline sm:justify-between sm:pt-14">
-			<Link
-				href="/"
-				className="tap w-fit text-ink transition-colors hover:text-amber-deep"
+		<header className="page">
+			<nav
+				aria-label="Primary"
+				className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line py-[18px]"
 			>
-				mohit
-			</Link>
-			<nav className="flex flex-wrap gap-5">
-				{LINKS.map((l) => (
-					<Link
-						key={l.href}
-						href={l.href}
-						{...(l.external
-							? { target: "_blank", rel: "noopener noreferrer" }
-							: {})}
-						className={`tap underline-offset-4 transition-colors hover:text-amber-deep hover:underline ${
-							pathname === l.href ? "text-ink" : ""
-						}`}
+				<Link
+					href="/"
+					className="inline-flex min-h-11 items-center gap-2.5 font-semibold text-ink"
+				>
+					<span
+						aria-hidden="true"
+						className="grid size-7 place-items-center rounded-lg bg-ink text-[15px] text-bg"
 					>
-						{l.label}
+						M
+					</span>
+					Mohit Mehta
+				</Link>
+				<div className="flex flex-wrap items-center gap-x-[22px]">
+					{LINKS.map((l) => (
+						<Link
+							key={l.href}
+							href={l.href}
+							aria-current={on(l.href) ? "page" : undefined}
+							className="inline-flex min-h-11 items-center text-[15px] text-ink-dim transition-colors hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-amber-deep aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px]"
+						>
+							{l.label}
+						</Link>
+					))}
+					<Link
+						href="/book"
+						aria-current={on("/book") ? "page" : undefined}
+						className="inline-flex min-h-11 items-center rounded-[10px] bg-ink px-4 text-sm font-medium text-bg transition-colors hover:bg-ink-dim"
+					>
+						Book a call
 					</Link>
-				))}
+				</div>
 			</nav>
 		</header>
 	);

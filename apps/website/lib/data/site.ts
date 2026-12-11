@@ -20,7 +20,12 @@ export const saroh = {
 	name: "Saroh",
 	href: "https://saroh.in",
 	repo: "https://github.com/saroh-labs/saroh.in",
-	line: "One system to run a business. I do all of it: design, API, deploys. The code is public.",
+	/* One entry per paragraph. Source-available, not open source, and
+	   still in progress — say both plainly wherever it appears. */
+	body: [
+		"Software that runs a small Indian business: its website and posts, products and orders, bookings, GST invoices, payments to its own Razorpay or Cashfree account, and customers. An owner switches on only the parts they need.",
+		"Since 6 December it has a public API, signed webhooks, and a connector for Claude and ChatGPT. The booking page on this site uses that API. I design, direct and review Saroh, and build it with AI coding agents. The source is available.",
+	],
 };
 
 export const availability = "Open to work — remote, or hybrid.";

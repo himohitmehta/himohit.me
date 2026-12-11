@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-11T14:45:17.639Z",
+        "reason": "user confirmed: picked Inter ('Clean Apple/Stripe sans') as the site font for direction B"
+      }
+    ]
+  }
+}
