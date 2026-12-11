@@ -14,9 +14,9 @@ const sans = Inter({
 	display: "swap",
 });
 
-const title = "Mohit Mehta — Senior Software Engineer";
+const title = "Mohit Mehta — Lead Engineer, Saroh";
 const description =
-	"Mohit Mehta is a senior software engineer. Six years of React, Next.js and TypeScript — checkout flows, billing screens and dashboards, the screens where things actually go wrong. Currently building Saroh, a personal engineering project.";
+	"Mohit Mehta leads engineering on Saroh, software that runs a small business, with India and Global editions. Six years building production web apps in React, Next.js and TypeScript. Open to senior frontend and full-stack roles, remote.";
 
 export const metadata: Metadata = {
 	title: {

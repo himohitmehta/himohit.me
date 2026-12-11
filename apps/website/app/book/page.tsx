@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 
 const NOTES = [
 	{ title: "Can't find a time?", body: <>Email <a className="u" href={`mailto:${founder.email}`}>{founder.email}</a> and we&apos;ll find one.</> },
-	{ title: "Hiring?", body: <>I&apos;m open to senior frontend and full-stack roles, remote or hybrid.</> },
+	{ title: "Hiring?", body: <>I&apos;m open to senior frontend and full-stack roles, remote.</> },
 	{ title: "How this page works", body: <>It reads open times from my own Saroh business and books through its public API.</> },
 ];
 

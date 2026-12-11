@@ -113,10 +113,10 @@ export default function SarohCaseStudy() {
 				<div className="hd mb-9">
 					<div>
 						<p className="mono eb ey">The product</p>
-						<h2 id="s-mods" className="dsp h2">One place, seven parts</h2>
+						<h2 id="s-mods" className="dsp h2">One place for the whole business</h2>
 					</div>
 					<p className="mut m-0 max-w-[52ch]">
-						Calendar, bookings, the public booking page, products, the website builder, Ask AI and social posts. Every screen here is from the product, with demo businesses.
+						Calendar, bookings, the public booking page, products, the website builder and social posts. Ask AI is further down. Every screen here is from the product, with demo businesses.
 					</p>
 				</div>
 				<div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
