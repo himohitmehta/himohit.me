@@ -1,31 +1,22 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import AppProvider from "./provider";
 import SiteHeader from "@/components/site-header";
-
-const display = Space_Grotesk({
-	subsets: ["latin"],
-	variable: "--font-display",
-	display: "swap",
-});
-
-const mono = JetBrains_Mono({
-	subsets: ["latin"],
-	variable: "--font-mono",
-	display: "swap",
-});
+import SiteFooter from "@/components/site-footer";
 
 const sans = Inter({
 	subsets: ["latin"],
+	// The optical-size axis gives headings Inter's tighter display cut.
+	axes: ["opsz"],
 	variable: "--font-sans",
 	display: "swap",
 });
 
-const title = "Mohit Mehta — Senior Software Engineer";
+const title = "Mohit Mehta — Lead Engineer, Saroh";
 const description =
-	"Mohit Mehta is a senior software engineer. Six years of React, Next.js and TypeScript — checkout flows, billing screens and dashboards, the screens where things actually go wrong. Currently building Saroh.";
+	"Lead Engineer at Saroh. Six years building production web apps in React, Next.js and TypeScript. Open to senior frontend and full-stack roles, remote.";
 
 export const metadata: Metadata = {
 	title: {
@@ -90,7 +81,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
-				className={`${display.variable} ${sans.variable} ${mono.variable} font-mono antialiased`}
+				className={`${sans.variable} font-sans antialiased`}
 			>
 				<AppProvider>
 					<ThemeProvider
@@ -102,6 +93,7 @@ export default function RootLayout({
 					>
 						<SiteHeader />
 						{children}
+						<SiteFooter />
 					</ThemeProvider>
 				</AppProvider>
 			</body>

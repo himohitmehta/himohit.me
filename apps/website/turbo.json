@@ -1,0 +1,10 @@
+{
+	"$schema": "https://turbo.build/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"build": {
+			"env": ["SAROH_PUBLISHABLE_KEY", "SAROH_SECRET_KEY", "SAROH_SERVICE_ID", "SAROH_API_URL"],
+			"cache": false
+		}
+	}
+}
