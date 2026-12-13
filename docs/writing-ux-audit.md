@@ -46,4 +46,4 @@ A reader who lands on a post should finish it convinced you think clearly about 
 1. Decide the duplicate posts (finding 10).
 2. Link the first post from the second (finding 8).
 3. Approve or rewrite the intro line (finding 9).
-4. Decide the cover cut.
+4. Cover cut: declined (13 Dec). The cover stays on the post page.

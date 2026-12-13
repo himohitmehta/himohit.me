@@ -37,7 +37,7 @@ export default async function WritingPage() {
 					Notes from what I build.
 				</h1>
 				<p className="mt-[22px] max-w-[58ch] text-[1.2rem] leading-[1.55] text-ink-dim">
-					New posts are written in my own Saroh business and read here through its storefront API.
+					What I learn building Saroh: what I measured, what I changed and what happened.
 				</p>
 			</header>
 
