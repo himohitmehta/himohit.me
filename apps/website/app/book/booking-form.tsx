@@ -72,7 +72,7 @@ export default function BookingForm({
 					<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 11.5l4 4 8-9" /></svg>
 				</span>
 				<h2 className="dsp mb-1.5 mt-0 text-[2rem] leading-[1.1]">You&apos;re booked, {name.trim().split(" ")[0]}.</h2>
-				<p className="mut mb-5 mt-0">It&apos;s in my diary. I&apos;ll email you the call link before then.</p>
+				<p className="mut mb-5 mt-0">It&apos;s in my diary. The calendar invite is on its way to your inbox.</p>
 				<dl className="cf">
 					<dt className="mut">What</dt><dd>{what}</dd>
 					<dt className="mut">When</dt><dd>{status.when}</dd>
