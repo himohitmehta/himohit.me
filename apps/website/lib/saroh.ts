@@ -76,11 +76,12 @@ export async function getSessionService(): Promise<Service | null> {
 	return (wanted ? all.find((s) => s.id === wanted) : all[0]) ?? null;
 }
 
-/* Open slots are never cached by Saroh, so they aren't here either. */
-export async function getDays(serviceId: string) {
+/* Open slots are never cached by Saroh. /book reads them live; Home may pass a
+   short revalidate, since the booking API refuses a slot that's gone. */
+export async function getDays(serviceId: string, cache: RequestInit = { cache: "no-store" }) {
 	return read<{ timezone: string; days: Day[] }>(
 		`/services/${encodeURIComponent(serviceId)}/days`,
-		{ cache: "no-store" },
+		cache,
 	);
 }
 

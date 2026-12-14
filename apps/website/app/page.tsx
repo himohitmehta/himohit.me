@@ -6,6 +6,11 @@ import Workbench from "@/components/home/workbench";
 import Measured from "@/components/home/measured";
 import { MODS } from "@/components/home/sketch";
 import "@/components/home/home.css";
+import { getDays, getSessionService } from "@/lib/saroh";
+import BookingForm from "./book/booking-form";
+
+// Home stays prerendered; open times refresh at most a minute late.
+export const revalidate = 60;
 
 // Only the sketches' handwritten notes use it.
 const hand = Caveat({
@@ -43,7 +48,11 @@ const VIDS = [
 
 const GAME = "1100101001001101011010011";
 
-export default function Home() {
+export default async function Home() {
+	const service = await getSessionService();
+	const diary = service ? await getDays(service.id, { next: { revalidate: 60 } }) : null;
+	const booking = service && diary ? { ...diary, what: `${service.name} · ${service.durationMinutes} min` } : null;
+
 	return (
 		<main className={`pg page ${hand.variable}`}>
 			<script
@@ -226,13 +235,18 @@ export default function Home() {
 			</section>
 
 			<section id="book" className="sec" aria-labelledby="bh">
-				<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 24, padding: 40, borderRadius: 20, background: "#1C1B1A", color: "#F3F1EC" }}>
-					<div>
-						<h2 id="bh" className="dsp" style={{ margin: "0 0 8px", fontSize: "clamp(1.6rem,3vw,2.2rem)", lineHeight: 1.15 }}>Want the reasons behind any of this?</h2>
-						<p style={{ margin: 0, color: "#B8B4AC" }}>Pick a time. It books straight into my calendar through Saroh&apos;s own API.</p>
-					</div>
-					<Link className="btn" href="/book" style={{ background: "#F3F1EC", borderColor: "#F3F1EC", color: "#16171A" }}>Book a call</Link>
-				</div>
+				<p className="mono eb ey">Bookings</p>
+				<h2 id="bh" className="dsp" style={{ margin: 0, fontSize: "clamp(1.8rem,3.4vw,2.6rem)", lineHeight: 1.1 }}>Book a call</h2>
+				<p className="mut" style={{ margin: "14px 0 32px", maxWidth: "60ch", fontSize: "1.1rem" }}>
+					This is how Saroh&apos;s booking page works: pick what, then when, then who. It books straight into my calendar through Saroh&apos;s public API.
+				</p>
+				{booking && booking.days.some((d) => d.starts.length > 0) ? (
+					<BookingForm days={booking.days} timezone={booking.timezone} what={booking.what} />
+				) : (
+					<p className="card mut" style={{ maxWidth: 640 }}>
+						No open times in the next two weeks. Email <a className="u" href={`mailto:${founder.email}`}>{founder.email}</a> and we&apos;ll find one.
+					</p>
+				)}
 			</section>
 		</main>
 	);
